@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AeroLedger Premium // Obsidian Terminal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body { background-color: #0d0e11; color: #e2e8f0; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        .font-terminal { font-family: 'JetBrains Mono', monospace; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20; }
+        
+        /* Rigid Architecture Design Bounds */
+        * { border-radius: 0px !important; }
+        
+        /* Master Centered Box Framing Container */
+        .app-container { max-width: 1200px; width: 100%; margin: 0 auto; background: #13151a; min-height: 100vh; box-shadow: 0 0 50px rgba(0,0,0,0.6); }
+        
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
+        
+        .custom-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #13151a; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #2d3139; }
+    </style>
+</head>
+<body class="p-0 md:p-4 selection:bg-[#3b4252] selection:text-white">
+
+    <!-- Middle-Focused Obsidian Core Workspace Frame -->
+    <div class="app-container flex flex-col border-x border-[#242933]">
+        
+        <!-- Header Panel Navigation Matrix -->
+        <header class="flex flex-col md:flex-row justify-between items-stretch md:items-center border-b border-[#242933] bg-[#1a1d24] h-auto md:h-16 px-6 py-4 md:py-0">
+            <div class="flex items-center gap-3 mb-4 md:mb-0">
+                <span class="material-symbols-outlined text-[#81a1c1]">terminal</span>
+                <span class="text-sm font-black tracking-widest uppercase font-terminal text-white">AeroLedger <span class="bg-[#81a1c1] text-[#0d0e11] px-1.5 py-0.5 text-[10px] font-bold">PRM</span></span>
+            </div>
+            
+            <nav class="flex flex-wrap gap-1 font-terminal text-[11px] uppercase tracking-wider">
+                <button onclick="switchView('dashboard')" class="nav-tab border border-[#242933] px-4 py-2 bg-[#13151a] hover:bg-[#1a1d24] text-[#8892b0]" id="tab-dashboard">01/Console</button>
+                <button onclick="switchView('ledger')" class="nav-tab border border-[#242933] ml-[-1px] px-4 py-2 bg-[#13151a] hover:bg-[#1a1d24] text-[#8892b0]" id="tab-ledger">02/Ledger</button>
+                <button onclick="switchView('compliance')" class="nav-tab border border-[#242933] ml-[-1px] px-4 py-2 bg-[#13151a] hover:bg-[#1a1d24] text-[#8892b0]" id="tab-compliance">03/Guardrails</button>
+                <button onclick="switchView('orchestrator')" class="nav-tab border border-[#81a1c1] bg-[#81a1c1] ml-[-1px] px-4 py-2 text-[#0d0e11] font-bold" id="tab-orchestrator">04/Orchestrator</button>
+            </nav>
+        </header>
+
+        <!-- Balanced Mid-Section Content Main Workspace Grid -->
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-64px)]">
+            
+            <!-- Left Commands Workspace Index Tracker -->
+            <div class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-[#242933] bg-[#16191f] p-6 flex flex-col justify-between">
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-[10px] font-terminal uppercase text-[#6272a4] tracking-widest">Active System Matrix</p>
+                        <p class="text-sm font-bold text-[#e2e8f0] mt-1 flex items-center gap-1.5 font-terminal">
+                            <span class="h-2 w-2 bg-[#a3be8c] inline-block animate-pulse"></span>
+                            Node_State_Optimal
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-1 font-terminal text-xs uppercase tracking-wider">
+                        <button onclick="switchView('dashboard')" id="side-dashboard" class="w-full flex items-center justify-between p-3 border border-[#242933] bg-[#13151a] text-left text-[#8892b0] hover:bg-[#1a1d24] hover:text-white transition-all">
+                            <span>[01] Analytics</span> <span class="material-symbols-outlined text-sm">chevron_right</span>
+                        </button>
+                        <button onclick="switchView('ledger')" id="side-ledger" class="w-full flex items-center justify-between p-3 border border-[#242933] mt-[-1px] bg-[#13151a] text-left text-[#8892b0] hover:bg-[#1a1d24] hover:text-white transition-all">
+                            <span>[02] Ledger Block</span> <span class="material-symbols-outlined text-sm">chevron_right</span>
+                        </button>
+                        <button onclick="switchView('compliance')" id="side-compliance" class="w-full flex items-center justify-between p-3 border border-[#242933] mt-[-1px] bg-[#13151a] text-left text-[#8892b0] hover:bg-[#1a1d24] hover:text-white transition-all">
+                            <span>[03] Law Shield</span> <span class="material-symbols-outlined text-sm">chevron_right</span>
+                        </button>
+                        <button onclick="switchView('orchestrator')" id="side-orchestrator" class="w-full flex items-center justify-between p-3 border border-[#81a1c1] bg-[#81a1c1]/10 text-[#81a1c1] font-bold text-left mt-[-1px]">
+                            <span>[04] Main Pipeline</span> <span class="material-symbols-outlined text-sm text-[#81a1c1]">terminal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-[#242933] font-terminal text-[11px] text-[#6272a4]">
+                    <span>SYSTEM_BUILD:</span>
+                    <span class="text-white block font-bold">AL-OBSIDIAN-V6.0</span>
+                </div>
+            </div>
+
+            <!-- Balanced Center View Display Frame Space -->
+            <main class="lg:col-span-6 p-8 overflow-y-auto custom-scroll bg-[#13151a]">
+                
+                <!-- VIEW 1: DASHBOARD ANALYSIS CONSOLE -->
+                <div id="panel-dashboard" class="view-panel h-full w-full">
+                    <div class="border-b-2 border-[#242933] pb-3 mb-6">
+                        <h2 class="text-xl font-black uppercase font-terminal tracking-tight text-white">System Core Dashboard</h2>
+                        <p class="text-xs text-[#8892b0] mt-1">Real-time capacity metrics loop processing live telemetry sequences.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-[#1a1d24] border border-[#242933] p-4">
+                            <span class="text-[10px] font-terminal uppercase text-[#6272a4] tracking-wider block mb-1">OCR Network Load</span>
+                            <div class="text-2xl font-bold font-terminal text-white" id="live-capacity">100.00%</div>
+                        </div>
+                        <div class="bg-[#1a1d24] border border-[#242933] p-4">
+                            <span class="text-[10px] font-terminal uppercase text-[#6272a4] tracking-wider block mb-1">Synthesis Rating</span>
+                            <div class="text-2xl font-bold font-terminal text-[#a3be8c]">99.98%</div>
+                        </div>
+                    </div>
+
+                    <div class="border border-[#242933] p-4 bg-[#16191f]">
+                        <h4 class="text-xs font-bold font-terminal uppercase tracking-wider mb-2 pb-1 border-b border-[#242933] text-white">Kernel Process Pipeline</h4>
+                        <div class="space-y-1.5 font-terminal text-[11px] text-[#8892b0]">
+                            <p class="bg-[#13151a] p-2 border-l-2 border-[#a3be8c]"><span class="text-[#a3be8c] font-bold">[READY]</span> Ruleset compilation fully integrated into system network cluster maps.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: DYNAMIC GRID TRANSACTION LEDGER MATRIX -->
+                <div id="panel-ledger" class="view-panel h-full w-full">
+                    <div class="flex justify-between items-center border-b-2 border-[#242933] pb-3 mb-6">
+                        <div>
+                            <h2 class="text-xl font-black uppercase font-terminal tracking-tight text-white">Matrix Table Ledger</h2>
+                            <p class="text-xs text-[#8892b0] mt-1">Cryptographically mapped block listings and deduction streams tracking data values.</p>
+                        </div>
+                        <button onclick="addNewLedgerRow()" class="border border-white bg-white text-black hover:bg-[#e2e8f0] font-terminal text-xs px-3 py-1.5 transition-all font-bold">
+                            + APPEND_ENTRY
+                        </button>
+                    </div>
+
+                    <div class="border border-[#242933] overflow-x-auto custom-scroll">
+                        <table class="w-full text-left border-collapse min-w-[500px]">
+                            <thead>
+                                <tr class="bg-[#1a1d24] text-[10px] font-bold font-terminal border-b border-[#242933] text-[#6272a4]">
+                                    <th class="p-3">Block Node</th>
+                                    <th class="p-3">Deduction Description</th>
+                                    <th class="p-3 text-right">Matrix Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-rows-container" class="text-xs font-terminal divide-y divide-[#242933] text-[#e2e8f0]">
+                                <tr class="hover:bg-[#16191f]">
+                                    <td class="p-3 text-[#81a1c1] font-bold">BLK-7711</td>
+                                    <td class="p-3">Automated Distributed Server Cluster Operations</td>
+                                    <td class="p-3 text-right font-bold text-white">$24,500.00</td>
+                                </tr>
+                                <tr class="hover:bg-[#16191f]">
+                                    <td class="p-3 text-[#81a1c1] font-bold">BLK-3209</td>
+                                    <td class="p-3">Quantum Graphics Terminal Workspace Systems</td>
+                                    <td class="p-3 text-right font-bold text-white">$9,700.45</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- VIEW 3: COMPLIANCE RULESETS MAP -->
+                <div id="panel-compliance" class="view-panel h-full w-full">
+                    <div class="border-b-2 border-[#242933] pb-3 mb-6">
+                        <h2 class="text-xl font-black uppercase font-terminal tracking-tight text-white">Regulatory Compliance Guard</h2>
+                        <p class="text-xs text-[#8892b0] mt-1">Algorithmic parameter constraints matching real-time statutory guidelines.</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="border border-[#242933] p-4 bg-[#16191f] flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-xs font-terminal uppercase text-white">Internal Revenue Statute § 162 Alignment</h4>
+                                <p class="text-[11px] text-[#6272a4] mt-0.5">Tracking deduction margin parameters accuracy limits.</p>
+                            </div>
+                            <span class="bg-[#bf616a]/20 text-[#bf616a] border border-[#bf616a]/30 text-[10px] font-terminal px-2.5 py-0.5 uppercase font-bold">PASSED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 4: ACTIVE CALCULATION ORCHESTRATOR PIPELINE -->
+                <div id="panel-orchestrator" class="view-panel active h-full w-full">
+                    <div class="border-b-2 border-[#242933] pb-3 mb-6">
+                        <span class="text-[10px] text-[#81a1c1] font-terminal uppercase font-bold tracking-widest block">// Computational Engine</span>
+                        <h2 class="text-xl font-black uppercase font-terminal tracking-tight mt-0.5 text-white">Pipeline Optimization</h2>
+                    </div>
+
+                    <!-- Input Grid Form Elements Layout Container -->
+                    <div class="space-y-4 mb-6">
+                        <div class="border border-[#242933] p-4 bg-[#16191f]">
+                            <label class="block text-[10px] font-bold font-terminal text-[#6272a4] uppercase tracking-wider mb-2">Gross Target Volume ($)</label>
+                            <input type="number" id="input-income" value="245000" class="w-full bg-[#13151a] text-white border border-[#242933] focus:border-[#81a1c1] focus:ring-0 px-4 py-3 font-terminal text-sm" oninput="calculateLiveTax()">
+                        </div>
+                        <div class="border border-[#242933] p-4 bg-[#16191f]">
+                            <label class="block text-[10px] font-bold font-terminal text-[#6272a4] uppercase tracking-wider mb-2">Extracted Core Deductions ($)</label>
+                            <input type="number" id="input-deductions" value="42100" class="w-full bg-[#13151a] text-white border border-[#242933] focus:border-[#81a1c1] focus:ring-0 px-4 py-3 font-terminal text-sm" oninput="calculateLiveTax()">
+                        </div>
+                    </div>
+
+                    <!-- Operational Yield Calculations Matrix Results Layout -->
+                    <div class="border-t-2 border-dashed border-[#242933] pt-4 font-terminal space-y-4">
+                        <div>
+                            <p class="text-[10px] font-bold text-[#6272a4] uppercase tracking-wider mb-1">Calculated Aggregate Liability</p>
+                            <div id="total-liability" class="text-4xl font-black text-white tracking-tight font-terminal">$48,696<span class="text-lg text-[#4c566a]">.00</span></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 bg-[#16191f] p-3 border border-[#242933]">
+                            <div>
+                                <p class="text-[9px] font-bold text-[#6272a4] uppercase">Applied Offsets</p>
+                                <p id="deductions" class="text-base font-bold text-[#a3be8c]">$42,100</p>
+                            </div>
+                            <div>
+                                <p class="text-[9px] font-bold text-[#6272a4] uppercase">Estimated Refund</p>
+                                <p id="refund" class="text-base font-bold text-white">$6,315</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- Right Verification Controls & AI Workspace Copilot Rail -->
+            <div class="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-[#242933] bg-[#16191f] p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-[10px] font-terminal uppercase tracking-widest text-white border-b border-[#242933] pb-2 mb-4 font-bold">// Copilot Systems</h3>
+                    
+                    <!-- Chat Feeds Data Arrays -->
+                    <div id="ai-chat-feed" class="space-y-3 max-h-[350px] overflow-y-auto custom-scroll mb-4 font-terminal text-[11px] text-[#8892b0]">
+                        <div class="bg-[#13151a] p-3 border border-[#242933]">
+                            <p class="font-bold text-[#81a1c1] uppercase mb-0.5">Copilot Agent</p>
+                            <p>Obsidian darkness framework sequence established. Central structural layout focus restored fully down the screen column. Transmit command variables at any time.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-center mb-6 font-terminal">
+                        <input type="text" id="chat-input-field" placeholder="EXECUTE AI PROMPT..." class="w-full bg-[#13151a] border border-[#242933] focus:border-[#81a1c1] focus:ring-0 pl-3 pr-10 py-2 text-[11px] outline-none text-white font-terminal" onkeydown="if(event.key==='Enter') sendCopilotMessage()">
+                        <button onclick="sendCopilotMessage()" class="absolute right-2 text-white hover:text-[#81a1c1] transition-colors">
+                            <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+                        </button>
+                    </div>
+
+                    <!-- Status Verification Metrics Logs Checklist -->
+                    <div class="space-y-2 border-t border-[#242933] pt-4">
+                        <div class="flex items-start gap-3 cursor-pointer" onclick="toggleCheck(this)">
+                            <div class="checkbox-box h-4 w-4 border border-[#242933] flex items-center justify-center bg-[#13151a] mt-0.5">
+                                <span class="material-symbols-outlined text-white text-[12px] font-bold">check</span>
+                            </div>
+                            <span class="text-[11px] font-terminal font-bold uppercase tracking-tight text-[#e2e8f0]">Verify Signatures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="w-full mt-6 bg-white text-black hover:bg-[#e2e8f0] py-3.5 font-bold font-terminal text-xs uppercase tracking-widest transition-all active:scale-[0.98]" onclick="triggerFilingPipeline()">
+                    TRANSMIT_PAYLOAD_NODE
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TRANSMISSION SECURITY INTERFACE GATEWAY MODAL WINDOW OVERLAY -->
+    <div id="biometric-modal" class="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="modal-content" class="text-center p-8 border border-[#242933] bg-[#13151a] max-w-sm w-full shadow-2xl">
+            <div class="mb-4 flex justify-center">
+                <span class="material-symbols-outlined text-white text-[56px] animate-pulse">fingerprint</span>
+            </div>
+            <h3 class="text-xs font-bold font-terminal text-white uppercase tracking-wider mb-1">Authorizing Network Transfer</h3>
+            <p class="text-[11px] font-terminal text-[#8892b0]">Syncing structural data packages directly into the central cloud registry network...</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTROL ROUTER LOOPS ENVIRONMENT INTERFACE ACTIONS -->
+    <script>
+        function switchView(viewName) {
+            document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
+            document.getElementById(`panel-${viewName}`).classList.add('active');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-black', 'font-bold', 'border-white');
+                btn.classList.add('bg-[#13151a]', 'text-[#8892b0]', 'border-[#242933]');
+            });
+            document.getElementById(`tab-${viewName}`).classList.add('bg-white', 'text-black', 'font-bold', 'border-white');
+            
+            document.querySelectorAll('aside nav button, lg:col-span-3 button').forEach(btn => {
+                btn.classList.remove('bg-[#81a1c1]/10', 'text-[#81a1c1]', 'border-[#81a1c1]', 'font-bold');
+                btn.classList.add('bg-[#13151a]', 'text-[#8892b0]', 'border-[#242933]');
+            });
+            
+            const sideBtn = document.getElementById(`side-${viewName}`);
+            if(viewName === 'orchestrator') {
+                sideBtn.classList.add('bg-[#81a1c1]/10', 'text-[#81a1c1]', 'border-[#81a1c1]', 'font-bold');
+            } else {
+                sideBtn.classList.add('bg-[#1a1d24]', 'text-white', 'font-bold');
+            }
+        }
+
+        function calculateLiveTax() {
+            const grossIncome = parseFloat(document.getElementById('input-income').value) || 0;
+            const deductions = parseFloat(document.getElementById('input-deductions').value) || 0;
+            
+            const taxableIncome = Math.max(0, grossIncome - deductions);
+            const liabilityValue = taxableIncome * 0.24;
+            const returnYieldValue = deductions * 0.15;
+
+            document.getElementById('total-liability').innerHTML = `$${Math.round(liabilityValue).toLocaleString()}<span class="text-lg text-[#4c566a]">.00</span>`;
+            document.getElementById('deductions').innerText = `$${Math.round(deductions).toLocaleString()}`;
+            document.getElementById('refund').innerText = `$${Math.round(returnYieldValue).toLocaleString()}`;
+            
+            document.getElementById('live-capacity').innerText = `${(Math.random() * (99.98 - 94.20) + 94.20).toFixed(2)}%`;
+        }
+
+        let customBlockIndex = 412;
+        function addNewLedgerRow() {
+            customBlockIndex += 14;
+            const container = document.getElementById('ledger-rows-container');
+            const rowElement = document.createElement('tr');
+            rowElement.className = "hover:bg-[#16191f] border-b border-[#242933]";
+            rowElement.innerHTML = `
+                <td class="p-3 text-[#81a1c1] font-bold">BLK-${customBlockIndex}</td>
+                <td class="p-3">Appended Operation Telemetry Payload Data Element Row</td>
+                <td class="p-3 text-right font-bold text-white">$1,450.00</td>
+            `;
+            container.appendChild(rowElement);
+            switchView('ledger');
+        }
+
+        function toggleCheck(element) {
+            const check = element.querySelector('.checkbox-box span');
+            check.classList.toggle('hidden');
+        }
+
+        function sendCopilotMessage() {
+            const field = document.getElementById('chat-input-field');
+            const textValue = field.value.trim();
+            if(!textValue) return;
+
+            const feedContainer = document.getElementById('ai-chat-feed');
+            
+            const userBox = document.createElement('div');
+            userBox.className = "bg-[#16191f] p-2.5 border border-[#242933] text-right ml-4 w-full text-white";
+            userBox.innerHTML = `<p class="font-bold text-white mb-0.5">Operator</p><p>${textValue}</p>`;
+            feedContainer.appendChild(userBox);
+            
+            field.value = '';
+            feedContainer.scrollTop = feedContainer.scrollHeight;
+
+            setTimeout(() => {
+                const aiResponseBox = document.createElement('div');
+                aiResponseBox.className = "bg-[#1a1d24] p-2.5 border border-[#242933] mr-4 w-full";
+                aiResponseBox.innerHTML = `
+                    <p class="font-bold text-[#81a1c1] uppercase mb-0.5">Copilot Kernel</p>
+                    <p>Instruction parameters [${textValue.toUpperCase()}] successfully injected into dynamic Obsidian center frame layouts.</p>
+                `;
+                feedContainer.appendChild(aiResponseBox);
+                feedContainer.scrollTop = feedContainer.scrollHeight;
+                calculateLiveTax();
+            }, 600);
+        }
+
+        function triggerFilingPipeline() {
+            const modalElement = document.getElementById('biometric-modal');
+            modalElement.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                document.getElementById('modal-content').innerHTML = `
+                    <span class="material-symbols-outlined text-[#a3be8c] text-[48px] mb-4">task_alt</span>
+                    <h3 class="text-xs font-bold font-terminal text-white uppercase tracking-widest mb-1">Payload Synchronized</h3>
+                    <p class="text-[11px] font-terminal text-[#8892b0] mb-4">Core information packets signed and dispatched to the centralized registry portals.</p>
+                    <button onclick="location.reload()" class="border border-white bg-white text-black px-4 py-2 font-terminal text-[10px] uppercase tracking-widest hover:bg-[#e2e8f0] transition-all font-bold">REFRESH_NET</button>
+                `;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

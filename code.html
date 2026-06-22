@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Final Filing | TaxOrchestra</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#131315",
+                    "surface-variant": "#353437",
+                    "surface-container-lowest": "#0e0e10",
+                    "on-tertiary-fixed": "#40000d",
+                    "tertiary-fixed": "#ffdadb",
+                    "surface-container": "#201f21",
+                    "on-error-container": "#ffdad6",
+                    "outline": "#908fa0",
+                    "on-surface": "#e5e1e4",
+                    "outline-variant": "#464554",
+                    "on-secondary-container": "#00311f",
+                    "secondary-fixed": "#6ffbbe",
+                    "tertiary": "#ffb2b7",
+                    "on-secondary": "#003824",
+                    "on-surface-variant": "#c7c4d7",
+                    "background": "#131315",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "inverse-on-surface": "#313032",
+                    "surface-container-highest": "#353437",
+                    "surface-container-low": "#1c1b1d",
+                    "on-secondary-fixed": "#002113",
+                    "primary-fixed": "#e1e0ff",
+                    "secondary-container": "#00a572",
+                    "on-primary-fixed": "#07006c",
+                    "surface-dim": "#131315",
+                    "secondary": "#4edea3",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-background": "#e5e1e4",
+                    "inverse-surface": "#e5e1e4",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-bright": "#39393b",
+                    "tertiary-container": "#ff516a",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#2a2a2c",
+                    "on-primary-container": "#0d0096",
+                    "inverse-primary": "#494bd6",
+                    "primary-container": "#8083ff",
+                    "on-tertiary": "#67001b",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "primary": "#c0c1ff",
+                    "on-primary": "#1000a9",
+                    "on-tertiary-container": "#5b0017",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary-fixed-variant": "#005236"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Geist"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0c;
+            color: #e5e1e4;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-emerald {
+            box-shadow: 0 0 30px rgba(78, 222, 163, 0.4);
+        }
+        .glow-emerald:hover {
+            box-shadow: 0 0 50px rgba(78, 222, 163, 0.6);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #111114;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #464554;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-secondary selection:text-on-secondary-container">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 z-50 flex justify-between items-center w-full px-margin-desktop h-16 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant shadow-[0_32px_32px_rgba(99,102,241,0.15)]">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">TaxOrchestra</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors p-2 rounded-lg" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors p-2 rounded-lg" href="#">Tax Ledger</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant transition-colors p-2 rounded-lg" href="#">Compliance</a>
+<a class="font-label-md text-label-md text-primary dark:text-primary font-bold transition-colors p-2 rounded-lg" href="#">Orchestrator</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant p-2 rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant p-2 rounded-full transition-all">account_balance_wallet</button>
+<div class="h-8 w-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a financial executive in a high-tech office setting. The lighting is dramatic and moody, utilizing a cool blue and deep black palette that reflects a futuristic, cyber-high-contrast aesthetic. The individual wears a sleek, modern charcoal suit. The background features blurred digital displays with vibrant emerald data visualizations." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrqOTl9eVLmxQSBvXaygT5DjefWf49zALAaPRO7SptuOo9aNNqfEyQ_DQ8S_FbHsdRAhIx8Lsz34uOjruR2sCwzJjLM2l-OGoxf5I_87Fu8ACZv--LaY0ooyGVLZYyMso68S4kCVM-UUBIq8c5xyUOhKxthEsV0q4LkWtUh9e7lCJD-XM6I-B5TNhlAdwYoXvIDn4CA3-L1axD0Ac-EP8maKCnMl__lGr6Y0j4J8WVgz_YDQQjzTCWcP8-0J31xR8uA2FEImlYaHqp"/>
+</div>
+</div>
+</header>
+<!-- Sidebar Shell -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-surface-container-low flex flex-col pt-20 pb- gutter px-4 hidden xl:flex">
+<div class="mb-8 px-2">
+<div class="flex flex-col gap-1">
+<span class="font-headline-lg text-headline-lg text-primary dark:text-primary">Core Engine</span>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">v4.2.0-Alpha</span>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant p-3 hover:bg-surface-variant dark:hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant p-3 hover:bg-surface-variant dark:hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md">Tax Ledger</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant p-3 hover:bg-surface-variant dark:hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md text-label-md">Compliance</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-lg p-3 shadow-[0_0_15px_rgba(78,222,163,0.3)] border-l-4 border-secondary scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Orchestrator</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant p-3 hover:bg-surface-variant dark:hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">Audit Log</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/30 space-y-2 pb-6">
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant p-3 hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span class="font-label-md text-label-md">Security</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant dark:text-on-surface-variant p-3 hover:bg-surface-variant rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="xl:pl-64 pt-16 h-screen overflow-hidden flex flex-col md:flex-row relative">
+<!-- Background Animation -->
+
+<!-- Left Side: 2023 Tax Summary -->
+<section class="flex-1 p-margin-desktop flex flex-col justify-center relative z-10">
+<div class="max-w-xl">
+<span class="font-label-md text-label-md text-secondary tracking-widest uppercase mb-4 block">Final Review</span>
+<h1 class="font-headline-xl text-headline-xl text-on-surface leading-tight mb-8">
+                    2023 Tax <br/>
+<span class="text-primary italic">Summary.</span>
+</h1>
+<div class="space-y-12">
+<div class="group">
+<p class="font-label-md text-label-md text-on-surface-variant mb-2">Calculated Total Liability</p>
+<div class="text-[84px] font-extrabold leading-none text-on-surface tracking-tighter group-hover:text-primary transition-colors">
+                            $142,850<span class="text-3xl text-outline-variant">.00</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8 border-t border-outline-variant/20 pt-8">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Deductions Applied</p>
+<p class="font-headline-md text-headline-md text-secondary">$34,200.45</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Estimated Refund</p>
+<p class="font-headline-md text-headline-md text-on-surface">$12,410.12</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side: Audit Shield Checklist -->
+<section class="flex-1 bg-surface-container p-margin-desktop flex flex-col relative z-10 shadow-[-32px_0_64px_rgba(0,0,0,0.5)]">
+<div class="max-w-lg w-full mx-auto flex flex-col h-full">
+<div class="mb-12">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Audit Shield</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Perform deep-system verification before transmission.</p>
+</div>
+<div class="space-y-4 custom-scrollbar overflow-y-auto flex-1 pr-4">
+<!-- Checklist Item -->
+<div class="bg-surface-container-high p-5 rounded-xl border border-outline-variant/10 flex items-start gap-4 hover:border-secondary/30 transition-all cursor-pointer group">
+<div class="h-6 w-6 rounded-md border-2 border-secondary flex items-center justify-center bg-secondary/10">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1 group-hover:text-secondary transition-colors">Cross-Reference Ledger Links</h4>
+<p class="text-xs text-on-surface-variant">Validated 1,402 transaction nodes against Core Engine database.</p>
+</div>
+</div>
+<div class="bg-surface-container-high p-5 rounded-xl border border-outline-variant/10 flex items-start gap-4 hover:border-secondary/30 transition-all cursor-pointer group">
+<div class="h-6 w-6 rounded-md border-2 border-secondary flex items-center justify-center bg-secondary/10">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1 group-hover:text-secondary transition-colors">K-1 Entity Reconciliation</h4>
+<p class="text-xs text-on-surface-variant">8 subsidiary entities confirmed and synchronized for v4 filing.</p>
+</div>
+</div>
+<div class="bg-surface-container-high p-5 rounded-xl border border-outline-variant/10 flex items-start gap-4 hover:border-secondary/30 transition-all cursor-pointer group">
+<div class="h-6 w-6 rounded-md border-2 border-outline-variant flex items-center justify-center">
+<!-- Incomplete -->
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1 group-hover:text-secondary transition-colors">Cryptographic Signature</h4>
+<p class="text-xs text-on-surface-variant">Awaiting biometric or hardware key validation for final lock.</p>
+</div>
+</div>
+<div class="bg-surface-container-high p-5 rounded-xl border border-outline-variant/10 flex items-start gap-4 hover:border-secondary/30 transition-all cursor-pointer group opacity-50">
+<div class="h-6 w-6 rounded-md border-2 border-outline-variant flex items-center justify-center"></div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-1">IRS Gateway Handshake</h4>
+<p class="text-xs text-on-surface-variant">Pre-flight connection successful. Secure tunnel established.</p>
+</div>
+</div>
+</div>
+<!-- Massive Transmit Button -->
+<div class="mt-12 flex justify-end">
+<button class="group relative overflow-hidden flex items-center gap-6 bg-secondary text-on-secondary-container px-12 py-8 rounded-2xl font-headline-md text-headline-md font-extrabold uppercase tracking-widest glow-emerald transition-all active:scale-95" id="transmit-btn" onclick="simulateTransmit()">
+<span class="relative z-10">Transmit to Authority</span>
+<span class="material-symbols-outlined relative z-10 text-4xl group-hover:translate-x-2 transition-transform">send</span>
+<div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Biometric Overlay (Hidden by Default) -->
+<div class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-xl flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500" id="biometric-modal">
+<div class="text-center p-12 border border-secondary/20 rounded-[40px] bg-surface-container shadow-[0_0_100px_rgba(78,222,163,0.2)]">
+<div class="mb-8 relative flex justify-center">
+<div class="absolute inset-0 bg-secondary blur-3xl opacity-20 rounded-full animate-pulse"></div>
+<span class="material-symbols-outlined text-secondary text-[120px]" style="font-variation-settings: 'wght' 200;">fingerprint</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Verifying Identity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-12">Place your thumb on the biometric scanner to authorize transmission.</p>
+<div class="flex gap-4 justify-center">
+<div class="h-1 w-12 bg-secondary rounded-full animate-bounce"></div>
+<div class="h-1 w-12 bg-secondary rounded-full animate-bounce [animation-delay:0.2s]"></div>
+<div class="h-1 w-12 bg-secondary rounded-full animate-bounce [animation-delay:0.4s]"></div>
+</div>
+</div>
+</div>
+<script>
+        function simulateTransmit() {
+            const modal = document.getElementById('biometric-modal');
+            const btn = document.getElementById('transmit-btn');
+            
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                modal.innerHTML = `
+                    <div class="text-center p-12 border border-secondary/20 rounded-[40px] bg-surface-container animate-in zoom-in duration-500">
+                        <span class="material-symbols-outlined text-secondary text-[120px] mb-8">task_alt</span>
+                        <h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">Transmission Successful</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-8">2023 Tax Return has been securely filed with the IRS.<br>Receipt ID: TX-882-901-ORCH</p>
+                        <button onclick="location.reload()" class="border-2 border-secondary text-secondary px-8 py-3 rounded-full font-label-md hover:bg-secondary hover:text-on-secondary transition-all">Return to Dashboard</button>
+                    </div>
+                `;
+            }, 3000);
+        }
+
+        // Subtle parallax/tilt effect for the cards
+        document.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            const moveX = (clientX - centerX) / 100;
+            const moveY = (clientY - centerY) / 100;
+            
+            const shader = document.querySelector('webgl-shader');
+            if(shader) {
+                shader.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.05)`;
+            }
+        });
+    </script>
+</body></html>
